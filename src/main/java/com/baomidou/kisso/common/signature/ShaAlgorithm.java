@@ -20,6 +20,7 @@ import com.baomidou.kisso.exception.UnsupportedAlgorithmException;
 
 import javax.crypto.Mac;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -107,7 +108,7 @@ public enum ShaAlgorithm {
     }
 
     private static String normalize(String algorithm) {
-        return algorithm.replaceAll("[^A-Za-z0-9]+", StringPool.EMPTY).toLowerCase();
+        return algorithm.replaceAll("[^A-Za-z0-9]+", StringPool.EMPTY).toLowerCase(Locale.ROOT);
     }
 
 
