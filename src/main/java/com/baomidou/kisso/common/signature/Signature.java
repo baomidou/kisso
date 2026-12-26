@@ -84,7 +84,7 @@ public class Signature {
     private List<String> lowercase(List<String> headers) {
         final List<String> list = new ArrayList<>(headers.size());
         for (String header : headers) {
-            list.add(header.toLowerCase());
+            list.add(header.toLowerCase(Locale.ROOT));
         }
         return list;
     }
@@ -111,14 +111,14 @@ public class Signature {
             final Map<String, String> map = new HashMap<>(16);
             final Matcher matcher = RFC_2617_PARAM.matcher(authorization);
             while (matcher.find()) {
-                final String key = matcher.group(1).toLowerCase();
+                final String key = matcher.group(1).toLowerCase(Locale.ROOT);
                 final String value = matcher.group(2);
                 map.put(key, value);
             }
             final List<String> headers = new ArrayList<String>();
             final String headerString = map.get("headers");
             if (headerString != null) {
-                Collections.addAll(headers, headerString.toLowerCase().split(" +"));
+                Collections.addAll(headers, headerString.toLowerCase(Locale.ROOT).split(" +"));
             }
             final String keyid = map.get("keyid");
             if (keyid == null) {
@@ -143,7 +143,7 @@ public class Signature {
 
     private static String normalize(String authorization) {
         final String start = "signature ";
-        final String prefix = authorization.substring(0, start.length()).toLowerCase();
+        final String prefix = authorization.substring(0, start.length()).toLowerCase(Locale.ROOT);
         if (prefix.equals(start)) {
             authorization = authorization.substring(start.length());
         }
@@ -171,13 +171,13 @@ public class Signature {
     private static Map<String, String> lowercase(final Map<String, String> headers) {
         final Map<String, String> map = new HashMap<>(16);
         for (final Map.Entry<String, String> entry : headers.entrySet()) {
-            map.put(entry.getKey().toLowerCase(), entry.getValue());
+            map.put(entry.getKey().toLowerCase(Locale.ROOT), entry.getValue());
         }
         return map;
     }
 
     private static String lowercase(final String spec) {
-        return spec.toLowerCase();
+        return spec.toLowerCase(Locale.ROOT);
     }
 
     /**
